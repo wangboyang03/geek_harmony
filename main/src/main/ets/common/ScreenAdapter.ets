@@ -1,5 +1,7 @@
+import { ConfigurationConstant } from '@kit.AbilityKit';
 import { BusinessError, deviceInfo } from '@kit.BasicServicesKit';
 import { display, window } from '@kit.ArkUI';
+import { statusBarController } from './StatusBarController';
 import { Constants } from './Constants';
 
 const TAG: string = "geek_adapter"
@@ -12,6 +14,8 @@ export class ScreenAdapter {
       try {
         const mainWindow = windowStage.getMainWindowSync()
         ScreenAdapter.isInitialized = true
+        statusBarController.setThemeContentColor(ScreenAdapter.getThemeStatusBarContentColor())
+        statusBarController.attachWindow(mainWindow)
         ScreenAdapter.updateMetrics(mainWindow)
         ScreenAdapter.enterImmersionFast(mainWindow)
         ScreenAdapter.registerListeners(mainWindow)
@@ -54,6 +58,12 @@ export class ScreenAdapter {
     }
   }
 
+  /** 深浅色主题对应的状态栏内容色 */
+  static getThemeStatusBarContentColor(): string {
+    const colorMode = AppStorage.get<ConfigurationConstant.ColorMode>(Constants.CURRENT_COLOR_MODE)
+    return colorMode == ConfigurationConstant.ColorMode.COLOR_MODE_DARK ? Constants.STATUS_BAR_CONTENT_LIGHT : Constants.STATUS_BAR_CONTENT_DARK
+  }
+
   /** 沉浸式全屏 */
   private static enterImmersionFast(currentWidnow: window.Window): void {
     try {
@@ -65,12 +75,15 @@ export class ScreenAdapter {
         })
         .then(() => {
           return currentWidnow.setWindowSystemBarProperties({
-            statusBarColor: "#00000000",
-            navigationBarColor: "#00000000",
-            navigationBarContentColor: "#FF000000"
+            statusBarColor: Constants.STATUS_BAR_BG_TRANSPARENT,
+            navigationBarColor: Constants.STATUS_BAR_BG_TRANSPARENT,
+            navigationBarContentColor: Constants.NAVIGATION_BAR_CONTENT_COLOR
           })
         })
         .then(() => {
+          // 系统栏重新启用后强制重刷状态栏内容色
+          statusBarController.setThemeContentColor(ScreenAdapter.getThemeStatusBarContentColor())
+          statusBarController.refresh()
           ScreenAdapter.updateMetrics(currentWidnow)
         })
         .catch((err: BusinessError) => {

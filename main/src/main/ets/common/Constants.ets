@@ -18,4 +18,11 @@ export class Constants {
   public static readonly BOTTOM_INDICATOR_HEIGHT = "bottomIndicatorHeight" // px
   public static readonly IS_LANDSCAPE = "isLandScape"
   public static readonly GRID_COLUMNS = "gridColumns"
+
+  // 状态栏内容颜色适配
+  public static readonly CURRENT_COLOR_MODE = "currentColorMode"
+  public static readonly STATUS_BAR_CONTENT_LIGHT = "#FFFFFFFF"  // 深色背景
+  public static readonly STATUS_BAR_CONTENT_DARK = "#FF000000"   // 浅色背景
+  public static readonly STATUS_BAR_BG_TRANSPARENT = "#00000000"
+  public static readonly NAVIGATION_BAR_CONTENT_COLOR = "#FF000000"
 }

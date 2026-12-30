@@ -1,11 +1,21 @@
 import { Constants } from '../common/Constants';
 import { ScreenAdapter } from '../common/ScreenAdapter';
+import { StatusBarContentPolicy, statusBarController } from '../common/StatusBarController';
 
 @Entry @Component struct Index {
   @State message: string = 'Hello World';
   @StorageProp(Constants.CURRENT_BREAKPOINT) currentBreakpoint: string = "sm"
   @StorageProp(Constants.TOP_HEIGHT) topHeight: number = 0
   mUIContext = this.getUIContext()
+  private statusBarToken: number = 0
+
+  aboutToAppear(): void {
+    this.statusBarToken = statusBarController.acquire(StatusBarContentPolicy.FOLLOW_THEME)
+  }
+
+  aboutToDisappear(): void {
+    statusBarController.release(this.statusBarToken)
+  }
 
   build() {
     RelativeContainer() {
