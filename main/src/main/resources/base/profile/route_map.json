@@ -1,0 +1,44 @@
+{
+  "routerMap": [
+    {
+      "name": "Index",
+      "pageSourceFile": "src/main/ets/pages/Index.ets",
+      "buildFunction": "IndexBuilder",
+      "data": {
+        "description": "this is Index"
+      }
+    },
+    {
+      "name": "Article",
+      "pageSourceFile": "src/main/ets/pages/article/Article.ets",
+      "buildFunction": "ArticleBuilder",
+      "data": {
+        "description": "this is Article"
+      }
+    },
+    {
+      "name": "Login",
+      "pageSourceFile": "src/main/ets/pages/login/Login.ets",
+      "buildFunction": "LoginBuilder",
+      "data": {
+        "description": "this is Login"
+      }
+    },
+    {
+      "name": "UserProfile",
+      "pageSourceFile": "src/main/ets/pages/user/UserProfile.ets",
+      "buildFunction": "UserProfileBuilder",
+      "data": {
+        "description": "this is UserProfile"
+      }
+    },
+    {
+      "name": "UserChat",
+      "pageSourceFile": "src/main/ets/pages/user/UserChat.ets",
+      "buildFunction": "UserChatBuilder",
+      "data": {
+        "description": "this is UserChat"
+      }
+    }
+  ]
+}

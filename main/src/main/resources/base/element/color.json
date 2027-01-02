@@ -3,6 +3,22 @@
     {
       "name": "start_window_background",
       "value": "#FFFFFF"
+    },
+    {
+      "name": "main_theme_color",
+      "value": "#FC6627"
+    },
+    {
+      "name": "inactive_theme_color",
+      "value": "#646566"
+    },
+    {
+      "name": "main_background_color",
+      "value": "#F7F8FA"
+    },
+    {
+      "name": "icon_inactive_color",
+      "value": "#3A3948"
     }
   ]
 }
