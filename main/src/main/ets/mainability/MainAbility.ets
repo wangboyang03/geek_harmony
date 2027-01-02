@@ -3,9 +3,11 @@ import { window } from '@kit.ArkUI';
 import { Constants } from '../common/Constants';
 import { ScreenAdapter } from '../common/ScreenAdapter';
 import { statusBarController } from '../common/StatusBarController';
+import GeekLog from '../common/util/GeekLog';
 
 export default class MainAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
+    GeekLog.init(this.context)
     try {
       this.context.getApplicationContext().setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET)
     } catch (_error) {}
